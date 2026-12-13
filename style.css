@@ -39,10 +39,10 @@ p{max-width:36ch}
 .link{display:inline-block;background:#e5e7c9;padding:10px 16px;margin-top:22px}
 .meta{top:25%;bottom:auto}
 .work-stage img{width:min(44vw,68svh);position:absolute;transform:translate3d(var(--side,0),var(--fall,0),0) rotate(var(--angle,0deg));pointer-events:none}
-#projects{flex-direction:column;align-items:stretch;padding:8vw;color:white;background:radial-gradient(ellipse at 15% 20%,#00b994,transparent 33%),radial-gradient(ellipse at 90% 70%,#038478,transparent 34%),#06132e}
-#projects:before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 30% 40%,white,transparent) 0 0/61px 73px,radial-gradient(1px 1px at 70% 20%,white,transparent) 0 0/83px 41px;pointer-events:none}
-#projects button{display:flex;align-items:center;justify-content:space-between;font-size:8vw;letter-spacing:-.08em;border-bottom:1px solid #fff6;padding:3vh 0}
-#projects span{font-size:clamp(14px,1.5vw,26px);letter-spacing:-.03em}
+#playground{flex-direction:column;align-items:stretch;padding:8vw;color:white;background:radial-gradient(ellipse at 15% 20%,#00b994,transparent 33%),radial-gradient(ellipse at 90% 70%,#038478,transparent 34%),#06132e}
+#playground:before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 30% 40%,white,transparent) 0 0/61px 73px,radial-gradient(1px 1px at 70% 20%,white,transparent) 0 0/83px 41px;pointer-events:none}
+#playground button{display:flex;align-items:center;justify-content:space-between;font-size:8vw;letter-spacing:-.08em;border-bottom:1px solid #fff6;padding:3vh 0}
+#playground span{font-size:clamp(14px,1.5vw,26px);letter-spacing:-.03em}
 #services{padding:8vw 4vw;text-align:right}
 #services img{width:33%}
 #services article{width:67%}
@@ -78,8 +78,8 @@ h1{font-size:18vw;align-self:flex-start;margin-top:32svh}
 .work-stage h2{font-size:14vw}
 .work-stage img{width:68vw}
 .meta small{font-size:8px}
-#projects button{font-size:11vw}
-#projects span{font-size:12px}
+#playground button{font-size:11vw}
+#playground span{font-size:12px}
 #services h2{font-size:10vw}
 summary{font-size:18px}
 .list{margin:36px 0}
@@ -138,4 +138,39 @@ footer .row h2{font-size:min(5vw,8svh)}
  footer .row h2{font-size:min(11vw,6svh)}
  footer .row{padding-block:2.5svh}
  footer .row:first-child a{margin-top:0}
+}
+
+.hero h1{font-size:min(7.2vw,13svh)}
+nav a{font-size:min(7vw,8.5svh)}
+nav{padding:12svh 6vw}
+.collection{padding:clamp(92px,9vw,180px) 7vw;min-height:auto;align-items:start}
+.collection>div{width:min(100%,1400px)}
+.collection h2{font-size:clamp(44px,7.4vw,120px);margin:22px 0 6vw}
+.collection h3{font-size:clamp(21px,2.1vw,38px);letter-spacing:-.05em;line-height:1.12}
+.collection p,.entry>div,#about p{font-size:clamp(16px,1.18vw,21px);line-height:1.55;letter-spacing:-.018em;color:#393939}
+#projects{background:#f1f2e8}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:2vw 6vw}
+.catalog article{width:auto;padding:26px 0;border-top:1px solid #aeb39e}
+.catalog article small{border:0;margin:0}
+.catalog p{max-width:50ch}
+.collection a{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#experience{background:#141615;color:#fff}
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;border-top:1px solid #8886;padding:clamp(22px,2.6vw,48px) 0}
+#experience .entry>div{color:#e2e3da}
+.entry small{color:#d8e99f;margin-bottom:10px}
+.profiles{margin-top:60px;display:flex;flex-wrap:wrap;gap:18px 28px}
+.profiles small{width:100%}
+#services article>small{border:none}
+#services details{line-height:1.45}
+#about .profile{line-height:1.55}
+@media(max-width:760px){
+ .hero h1{font-size:12vw;max-width:85vw;line-height:.95;top:21%}
+ .catalog,.entry{grid-template-columns:1fr;gap:12px}
+ .collection h2{margin-bottom:40px}
+ .collection{padding-inline:6vw}
+ nav a{font-size:min(10.4vw,8.6svh);line-height:1.3}
+ #services .list{grid-template-columns:1fr;text-align:left;gap:0}
+ #services details{border-top:1px solid #ccc;padding:14px 0}
+ .row:first-child a{font-size:min(6vw,5svh)}
+ .brand{font-size:14px}
 }

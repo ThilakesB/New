@@ -17,7 +17,7 @@ function land(){
 }
 function update(){
  land()
- const projects=get('#projects').getBoundingClientRect()
+ const projects=get('#playground').getBoundingClientRect()
  const dark=(projects.top<50&&projects.bottom>50)||get('.panel').getBoundingClientRect().top<50
  header.classList.toggle('dark',nav.hidden&&dark)
  // Use each sticky stage's actual travel, including on mobile with a changing address bar.
