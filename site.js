@@ -3,7 +3,20 @@ const nav=get('nav'),menu=get('#menu'),header=get('header')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const hero=get('.hero'),stage=get('.work-stage'),track=get('.work-track')
 const clamp=n=>Math.min(1,Math.max(0,n))
+const finale=get('.finale'),landing=get('.landing'),contact=get('#contact')
+function land(){
+ const progress=motion.matches ? 1 : clamp(-finale.getBoundingClientRect().top/Math.max(1,contact.offsetTop))
+ const drop=clamp(progress/.81)
+ const impact=clamp((progress-.81)/.19)
+ const remaining=1-drop*drop
+ landing.style.setProperty('--dy',-remaining*53+'svh')
+ landing.style.setProperty('--dx',-remaining*12+'vw')
+ landing.style.setProperty('--turn',-remaining*47+'deg')
+ landing.style.setProperty('--flying',clamp((.81-progress)/.045))
+ landing.style.setProperty('--bounce',-Math.sin(Math.PI*impact)*(1-impact)*4+'svh')
+}
 function update(){
+ land()
  const projects=get('#projects').getBoundingClientRect()
  const dark=(projects.top<50&&projects.bottom>50)||get('.panel').getBoundingClientRect().top<50
  header.classList.toggle('dark',nav.hidden&&dark)

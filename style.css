@@ -115,3 +115,27 @@ summary{font-size:18px}
  .hero,.work-stage{position:relative}
  .work-stage img{top:12%;width:min(45vw,32svh)}
 }
+
+#about h3{font-size:clamp(29px,3.3vw,70px)}
+#about p{max-width:44ch;line-height:1.5}
+.profile{border-top:1px solid #ccc;padding-top:18px}
+.profile small{margin-bottom:8px}
+.profile-link{margin-left:16px;text-decoration:underline;text-underline-offset:4px}
+
+.finale{position:relative;--travel:95svh}
+.finale:after{content:"";display:block;height:var(--travel)}
+#contact{position:absolute;top:var(--travel)}
+footer{position:sticky;top:0;padding-top:0;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.landing{height:45svh;position:relative;pointer-events:none}
+.landing img{position:absolute;bottom:-1%;left:50%;width:min(34svh,58vw);transform-origin:50% 95%}
+.airborne{opacity:var(--flying,0);transform:translate3d(calc(-50% + var(--dx,0px)),var(--dy,0px),0) rotate(var(--turn,0deg))}
+.landed{opacity:calc(1 - var(--flying,0));transform:translate(-50%,calc(11.5% + var(--bounce,0px)))}
+.panel{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+footer .row{padding-block:clamp(14px,2.5svh,55px)}
+@media(prefers-reduced-motion:reduce){.finale{--travel:0px}}
+footer .row h2{font-size:min(5vw,8svh)}
+@media(max-width:760px){
+ footer .row h2{font-size:min(11vw,6svh)}
+ footer .row{padding-block:2.5svh}
+ footer .row:first-child a{margin-top:0}
+}
