@@ -1,0 +1,4 @@
+dialog{border:3px solid #191b2b;background:#fff3d9;text-align:center;color:#191b2b;padding:28px;width:min(420px,94%)}
+dialog::backdrop{background:#101125bb}dialog p{font:16px monospace}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px auto}
+#board button{padding:4px;aspect-ratio:1;box-shadow:none;font-size:24px}

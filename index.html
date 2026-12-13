@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeofThilakes — Developer & Designer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demos.css">
+</head>
+<body>
+<header>
+<a href="#home" aria-label="Home"><svg width="36" height="34" viewBox="0 0 38 34" fill="currentColor"><path d="M0 15Q0 1 14 1h8L11 16H0ZM24 1h14L27 16H13ZM10 18h14L13 33H0ZM25 18a7.5 7.5 0 1 1 0 15h-9Z"/></svg></a>
+<a class="brand" href="#home">CodeofThilakes</a>
+<div><button id="sound" aria-pressed="false">Sound <i>▂▅▇▃</i></button><button id="menu" aria-expanded="false" aria-controls="links">Menu</button></div>
+</header>
+<nav hidden id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Selected Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<main>
+<div id="home">
+<section class="hero">
+<div class="sky"></div>
+<h1>Thilakes B.</h1>
+<div class="flight"><img src="pose0.webp" alt="Developer suspended between two sculpted hands"></div>
+<div class="base"><span>Independent developer<br>& designer based in India</span><a href="#about">Scroll to explore ↓</a></div>
+</section>
+</div>
+<section id="about">
+<div class="studio"><h2>Behind the screen.</h2><img src="pose1.webp" alt="Thilakes working at his desk"></div>
+<article><small>01 / About me</small><h3>Hi, I’m Thilakes.</h3><p>I design and build websites, games and interactive experiences for the browser.</p><p>I like to start with a sketch, then work out how each detail should feel, from the first scroll to the last click.</p><a class="link" href="#work">Explore my work ↘</a></article>
+</section>
+<section id="work">
+<div class="meta"><small>Independent</small><small>India</small><small>Creative developer</small></div>
+<h2>Selected Work.</h2><img src="pose2.webp" alt="">
+<div class="base"><span>Two experiments in memory and sound.</span><a href="#projects">Try them ↓</a></div>
+</section>
+<section id="projects">
+<small>Playground / 01 — 02</small>
+<button id="memory">Pixel Pairs <span>Memory game ↑</span></button>
+<button id="music">Loop Lab <span>Beat sequencer ↑</span></button>
+</section>
+<section id="services">
+<img src="pose3.webp" alt="Developer using a laptop">
+<article><h2>Things I Do For You</h2>
+<div class="list">
+<details><summary>Websites<small>Business sites, booking, payments</small></summary>From a landing page to a complete booking flow, built for phones and desktops.</details>
+<details><summary>3D & Animated Sites<small>Interactive 3D, scroll animation</small></summary>Product scenes, playful transitions and interactive storytelling.</details>
+<details><summary>Online Stores<small>Shopify, product pages, checkout</small></summary>Storefronts that make it easy to browse products and place an order.</details>
+<details><summary>AI Assistants<small>Chatbots, replies, follow-ups</small></summary>Help visitors find answers and route customer questions to your team.</details>
+</div>
+<a class="link" href="#contact">Get in touch ↘</a>
+</article>
+</section>
+<footer id="contact"><div class="panel">
+<div class="row"><div>Still scrolling? Good sign.<h2>Got A Project<br>In Mind?</h2></div><a href="https://github.com/ThilakesB"><small>Find me on GitHub</small>@ThilakesB ↑</a></div>
+<div class="row"><div><small>Pages</small><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a></div><div><small>Local time</small><time></time> in India</div><div><small>Location</small>India · GMT +5:30</div></div>
+<div class="row">© 2026 Thilakes B<a href="#home">Back to top ↑</a></div>
+</div></footer>
+</main>
+<dialog><h3></h3><p aria-live="polite"></p><div id="board"></div><button id="reset"></button> <button id="dismiss">Close</button></dialog>
+<script src="site.js"></script><script src="demos.js"></script>
+</body></html>
