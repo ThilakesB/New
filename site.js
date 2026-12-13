@@ -1,18 +1,27 @@
 const get=s=>document.querySelector(s), modal=get('dialog'), board=get('#board'), info=get('dialog p'), reset=get('#reset')
 const nav=get('nav'),menu=get('#menu'),header=get('header')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const hero=get('.hero'),stage=get('.work-stage'),track=get('.work-track')
+const clamp=n=>Math.min(1,Math.max(0,n))
 function update(){
- const h=innerHeight
- const work=get('#work').getBoundingClientRect()
  const projects=get('#projects').getBoundingClientRect()
- header.classList.toggle('dark',nav.hidden&&((projects.top<50&&projects.bottom>50)||get('.panel').getBoundingClientRect().top<50))
- if(motion.matches)return
- const progress=Math.min(1,Math.max(0,scrollY/(get('#home').offsetHeight-get('.hero').offsetHeight)))
- get('.hero').style.setProperty('--p',progress)
- const distance=Math.max(-1,Math.min(1,work.top/h))
- get('#work').style.setProperty('--fall',-distance*65+'vh')
- get('#work').style.setProperty('--angle',distance*50+'deg')
+ const dark=(projects.top<50&&projects.bottom>50)||get('.panel').getBoundingClientRect().top<50
+ header.classList.toggle('dark',nav.hidden&&dark)
+ // Use each sticky stage's actual travel, including on mobile with a changing address bar.
+ const p=motion.matches?0:clamp(scrollY/Math.max(1,get('#home').offsetHeight-hero.offsetHeight))
+ const t=motion.matches ? 0.5 : clamp(-track.getBoundingClientRect().top/Math.max(1,track.offsetHeight-stage.offsetHeight))
+ const arc=Math.sin(Math.PI*p)
+ hero.style.setProperty('--p',p)
+ hero.style.setProperty('--drift',5*arc+'vw')
+ hero.style.setProperty('--drop',(80*p*p+14*p)+'svh')
+ hero.style.setProperty('--tilt',(-12*arc+38*p*p)+'deg')
+ // Slow briefly at the title, then accelerate out of view.
+ const u=2*t-1
+ stage.style.setProperty('--fall', (52*u+54*u**3)+'svh')
+ stage.style.setProperty('--side', 8*Math.sin(Math.PI*u)+'vw')
+ stage.style.setProperty('--angle', (40*u-8)+'deg')
 }
+motion.addEventListener('change',update)
 addEventListener('scroll',update,{passive:true})
 addEventListener('resize',update)
 update()
